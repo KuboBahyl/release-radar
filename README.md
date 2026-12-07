@@ -198,7 +198,12 @@ digfeed/config.py      settings
 static/                the app's interface (HTML, CSS, JS, logos, identity board)
 mac/                   Radar.app: native window (Swift), Info.plist, build script
 requirements.txt       Python dependencies (none beyond the standard library)
+LICENSE                MIT license
 ```
 
 Your library (database, settings, waveforms) lives in `~/Library/Application Support/Radar`,
 never in this folder, so it's not part of the code.
+
+## License
+
+MIT: see [LICENSE](LICENSE).
