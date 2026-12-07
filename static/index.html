@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar</title>
+<link rel="icon" id="favicon" href="/logo/icon-radar.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Chivo:wght@400..700&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="no-player">
+<header class="topbar">
+  <a class="brand" href="#/releases" aria-label="Radar: back to Releases"><span id="mark" class="mark" aria-hidden="true"></span><span class="word">Radar</span></a>
+  <nav class="tabs" id="tabs">
+    <a href="#/releases" data-view="releases">Releases</a>
+    <a href="#/labels" data-view="labels">Labels</a>
+    <a href="#/upcoming" data-view="upcoming">Upcoming</a>
+    <a href="#/interested" data-view="interested"><span class="ti" id="tabIntIcon" aria-hidden="true"></span>Interested</a>
+    <a href="#/hidden" data-view="hidden"><span class="ti" id="tabHidIcon" aria-hidden="true"></span>Hidden</a>
+  </nav>
+  <input id="search" type="search" placeholder="Search artist, release, label, track, tag" autocomplete="off" aria-label="Search">
+  <div id="syncBox" class="sync" hidden>
+    <span id="syncMsg" class="sync-msg" role="status" hidden></span>
+    <button id="refreshBtn" class="btn refresh"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Refresh</span></button>
+  </div>
+  <button id="settingsBtn" class="btn icon" title="Settings" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.67 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.3.6.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.22.08.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+  </button>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main id="main">
+  <section id="setup" class="setup" hidden>
+    <h1>Your Bandcamp profile</h1>
+    <p class="lede">Radar lists every release from the labels and artists you follow on Bandcamp, by release date. It reads your public profile, so there's nothing to log in to.</p>
+    <form id="setupForm" autocomplete="off">
+      <label>Profile link <input name="url" type="text" required placeholder="https://bandcamp.com/yourname" spellcheck="false"></label>
+      <button class="btn primary" type="submit">Start digging</button>
+      <p id="setupError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="view" aria-live="polite"></div>
+</main>
+
+<div id="syncOverlay" class="overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="ov-box">
+    <div class="ring" id="ovRing">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52"/>
+        <circle class="ring-fg" id="ovArc" cx="60" cy="60" r="52"/>
+      </svg>
+      <span class="ring-pct" id="ovPct"></span>
+    </div>
+    <h2 id="ovTitle">Fetching everything</h2>
+    <p id="ovText" class="ov-text"></p>
+  </div>
+</div>
+
+<footer id="player" class="player idle" aria-label="Player">
+  <img id="pArt" class="p-art" alt="">
+  <div class="p-meta">
+    <div id="pTitle" class="p-title">Nothing playing</div>
+    <div id="pSub" class="p-sub"><span id="pBpm" class="p-bpm" hidden></span><span id="pBpmSep" hidden> · </span><span id="pKey" class="p-bpm p-key" hidden></span><span id="pKeySep" hidden> · </span><span id="pSubText">Press play on any track. <kbd>?</kbd> for shortcuts</span></div>
+  </div>
+  <div class="p-controls">
+    <button id="pPrev" class="pbtn" title="Previous track (P)" aria-label="Previous track"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+    <button id="pPlay" class="pbtn big" title="Play / pause (Space)" aria-label="Play"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+    <button id="pNext" class="pbtn" title="Next track (N)" aria-label="Next track"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+  </div>
+  <div class="p-seek">
+    <span id="pCur" class="time">0:00</span>
+    <div id="pBar" class="bar" role="slider" aria-label="Seek" tabindex="-1"><canvas id="pWave"></canvas><span id="pTip" class="wave-tip" hidden></span></div>
+    <span id="pDur" class="time">0:00</span>
+  </div>
+  <div class="p-actions">
+    <button id="pStar" class="pstar star" aria-pressed="false" title="Interested in this track (I)" aria-label="Interested in this track"></button>
+    <label class="mini-toggle" title="Keep playing the next release when one ends"><input id="optAuto" type="checkbox"> Autoplay</label>
+  </div>
+  <audio id="audio" preload="auto"></audio>
+</footer>
+
+<dialog id="settingsDlg" class="dlg">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <div class="set-field"><span>Bandcamp profile</span>
+      <span class="profile-now">
+        <a id="setProfileLink" href="#" target="_blank" rel="noopener"></a>
+        <button id="changeProfile" type="button" class="btn">Change</button>
+      </span>
+    </div>
+    <div id="profileChange" class="profile-change" hidden>
+      <label>New public profile link
+        <span class="inline-field">
+          <input id="setProfile" type="text" placeholder="https://bandcamp.com/yourname" spellcheck="false" autocomplete="off">
+          <button id="checkProfile" type="button" class="btn">Check</button>
+          <button id="cancelProfile" type="button" class="btn subtle">Cancel</button>
+        </span>
+      </label>
+      <div id="profileFound" class="profile-found" hidden>
+        <p id="profileFoundText"></p>
+        <button id="switchProfile" type="button" class="btn primary">Switch to this profile</button>
+      </div>
+    </div>
+    <p class="hint flush">Radar follows the labels and artists this profile follows. Switching starts over with a full fetch; your Interested list stays.</p>
+    <p id="setError" class="error" role="alert"></p>
+    <label>Tempo range
+      <span class="inline-field bpm-range">
+        <input id="setBpmMin" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Lowest tempo">
+        <span>–</span>
+        <input id="setBpmMax" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Highest tempo">
+        <span>BPM</span>
+      </span>
+    </label>
+    <p class="hint flush">Half and double tempo are the same beat to Radar (87 or 174), so each tempo is halved or doubled to land in this range. Saved as you change it. A tempo you type in on a track is shown as it is.</p>
+    <p id="setBpmError" class="error" role="alert"></p>
+    <div class="set-field"><span id="setKeyLabel">Keys</span>
+      <span class="seg" id="setKeyNotation" role="group" aria-labelledby="setKeyLabel">
+        <button type="button" data-notation="camelot" aria-pressed="true">Camelot · <span class="as-is">8A</span></button>
+        <button type="button" data-notation="musical" aria-pressed="false">Musical · <span class="as-is">Am</span></button>
+      </span>
+    </div>
+    <p class="hint flush">Camelot makes harmonic mixing easy: a key mixes well with the same number and its neighbours (8A goes with 7A, 9A and 8B). Saved as you change it. You can type either kind when you correct a key.</p>
+    <p class="set-info">Radar is developed by SPACER · <a href="https://github.com/KuboBahyl" target="_blank" rel="noopener">github.com/KuboBahyl</a></p>
+    <div class="dlg-actions"><button class="btn primary" value="close">Done</button></div>
+  </form>
+</dialog>
+
+<dialog id="keysDlg" class="dlg">
+  <form method="dialog">
+    <h2>Keyboard shortcuts</h2>
+    <dl class="keys">
+      <dt><kbd>Space</kbd></dt><dd>Play / pause</dd>
+      <dt><kbd>N</kbd> <kbd>P</kbd></dt><dd>Next / previous track</dd>
+      <dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Next / previous release</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Seek 10 s (hold <kbd>Shift</kbd> for 30 s)</dd>
+      <dt><kbd>1</kbd>–<kbd>9</kbd></dt><dd>Jump to 10 %–90 % of the track</dd>
+      <dt><kbd>I</kbd></dt><dd>Interested in the playing track</dd>
+      <dt><kbd>C</kbd></dt><dd>Copy "Artist - Title" of the playing track</dd>
+      <dt><kbd>L</kbd></dt><dd>Open the playing release's label</dd>
+      <dt><kbd>H</kbd></dt><dd>Hide the playing release</dd>
+      <dt><kbd>/</kbd></dt><dd>Search</dd>
+    </dl>
+    <p class="hint flush">Your Mac's media keys work too.</p>
+    <div class="dlg-actions"><button class="btn primary" value="close">Got it</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

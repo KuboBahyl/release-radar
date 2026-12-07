@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar · identity proposal</title>
+<link rel="icon" href="/logo/icon-b.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Chivo:wght@400..700&display=swap">
+<style>
+  :root { --accent: #ff3a2e; --mono: "Chivo", "Archivo", sans-serif; --display: "Archivo", "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #fff; font: 15px/1.5 "Archivo", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 48px 32px 96px; }
+  .kicker { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .14em; color: #8f8f8f; }
+  h1 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(56px, 11vw, 132px); line-height: .86; letter-spacing: -.03em; margin: 14px 0 20px; }
+  h2 { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 28px; letter-spacing: -.01em; margin: 0; }
+  section { border-top: 1px solid #262626; padding: 36px 0; }
+  .lede { max-width: 70ch; color: #bdbdbd; font-size: 16px; margin: 0; }
+  .lede b { color: #fff; }
+  .sechead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 22px; flex-wrap: wrap; }
+  .sechead p { margin: 0; color: #8f8f8f; max-width: 60ch; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .opt { border: 1px solid #262626; display: flex; flex-direction: column; }
+  .opt .stage { background: #111; display: grid; place-items: center; padding: 30px 0 22px; position: relative; }
+  .opt .letter { position: absolute; left: 14px; top: 10px; font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 34px; }
+  .opt .big { width: 200px; height: 200px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); }
+  .sizes { display: flex; align-items: end; justify-content: center; gap: 18px; padding: 16px; background: #1a1a1a; border-top: 1px solid #262626; }
+  .sizes img { display: block; }
+  .sizes span { display: block; text-align: center; font: 10px var(--mono); color: #777; margin-top: 4px; }
+  .lock { display: flex; align-items: center; gap: 12px; padding: 18px; }
+  .lock.dark { background: #000; border-top: 1px solid #262626; }
+  .lock.light { background: #fff; color: #000; }
+  .lock .m { width: 34px; height: 34px; }
+  .lock .m svg { width: 100%; height: 100%; display: block; }
+  .lock .w { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 30px; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; }
+  .opt .txt { padding: 16px 18px 20px; border-top: 1px solid #262626; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .opt .txt h3 { margin: 0; font-family: var(--display); font-stretch: 118%; font-weight: 900; text-transform: uppercase; font-size: 17px; }
+  .opt .txt p { margin: 0; color: #a9a9a9; font-size: 13.5px; }
+  .opt .txt a { margin-top: auto; align-self: start; color: #000; background: #fff; text-decoration: none; font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; padding: 9px 12px; }
+  .opt .txt a:hover { background: var(--accent); }
+  .pal { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border: 1px solid #262626; }
+  .sw { aspect-ratio: 1 / 1.1; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; font: 11px var(--mono); }
+  .sw b { font: 700 12px var(--display); text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 2px; }
+  .labs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .lab { border: 1px solid #262626; padding: 10px 12px; box-shadow: inset 4px 0 0 var(--c); background: color-mix(in srgb, var(--c) 7%, #0b0b0b); font-family: var(--display); font-stretch: 118%; font-weight: 850; text-transform: uppercase; font-size: 14px; }
+  .lab small { display: block; font: 10.5px var(--mono); color: #8f8f8f; text-transform: none; font-weight: 400; margin-top: 2px; }
+  .type { display: grid; grid-template-columns: 220px 1fr; gap: 18px 28px; align-items: baseline; }
+  .type dt { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #8f8f8f; }
+  .type dd { margin: 0; }
+  .t-display { font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 54px; line-height: .9; letter-spacing: -.02em; }
+  .t-label { font-family: var(--display); font-stretch: 118%; font-weight: 850; text-transform: uppercase; font-size: 18px; }
+  .t-artist { font-family: var(--display); font-stretch: 112%; font-weight: 800; text-transform: uppercase; font-size: 18px; }
+  .t-mono { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .12em; color: #8f8f8f; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rules div { border: 1px solid #262626; padding: 16px 18px; }
+  .rules h3 { margin: 0 0 6px; font: 900 15px var(--display); font-stretch: 118%; text-transform: uppercase; }
+  .rules p { margin: 0; color: #a9a9a9; font-size: 13.5px; }
+  .cta { display: inline-block; margin-top: 18px; background: var(--accent); color: #000; text-decoration: none; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; padding: 12px 16px; }
+  @media (max-width: 900px) { .opts, .rules { grid-template-columns: 1fr; } .pal { grid-template-columns: repeat(3, 1fr); } .labs { grid-template-columns: 1fr 1fr; } .type { grid-template-columns: 1fr; gap: 4px; } .type dd { margin-bottom: 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Identity proposal · for your review · nothing applied yet</div>
+  <h1>Radar</h1>
+  <p class="lede"><img src="/logo/icon-radar.svg" width="48" height="48" alt="" style="vertical-align:middle;margin-right:10px">Since December 2026 the app is called <b>Radar</b> (it was Digger) and its icon is the antenna mast with orange waves (<code>static/logo/icon-radar.svg</code>). The logo options below are the earlier proposal, kept for reference.</p>
+  <p class="lede">Taken from the BCCO way of looking: <b>black and white only</b>, heavy <b>extended grotesk in capitals</b>, hard edges, industrial and quiet. One loud colour, the <b>hot magenta</b> of the BCCO006 sleeve, marks what's yours: what's playing, what's new, what you're interested in. Every other colour on screen comes from the labels themselves, pulled from their Bandcamp pages. It borrows the attitude only: no BCCO name, logo or artwork is used.</p>
+  <a class="cta" href="/#/all">Open the app in this style</a>
+
+  <section>
+    <div class="sechead"><h2>Logo: pick one</h2><p>Each works as the Dock icon and as the small mark in the app's top bar. "Preview" switches the app to that mark so you can see it in place.</p></div>
+    <div class="opts">
+      <div class="opt">
+        <div class="stage"><span class="letter">A</span><img class="big" src="/logo/icon-a.svg" alt="Option A icon"></div>
+        <div class="sizes"><div><img src="/logo/icon-a.svg" width="64" height="64" alt=""><span>Dock</span></div><div><img src="/logo/icon-a.svg" width="32" height="32" alt=""><span>32</span></div><div><img src="/logo/icon-a.svg" width="16" height="16" alt=""><span>16</span></div></div>
+        <div class="lock dark"><span class="m" style="color:#fff" data-mark="a"></span><span class="w">Radar</span></div>
+        <div class="lock light"><span class="m" style="color:#000" data-mark="a"></span><span class="w">Radar</span></div>
+        <div class="txt"><h3>A · Spindle D</h3><p>A heavy D whose counter is a record label, magenta, with the spindle hole. The most "logo" of the three; reads well tiny.</p><a href="/?logo=a#/all">Preview in the app</a></div>
+      </div>
+      <div class="opt">
+        <div class="stage"><span class="letter">B</span><img class="big" src="/logo/icon-b.svg" alt="Option B icon"></div>
+        <div class="sizes"><div><img src="/logo/icon-b.svg" width="64" height="64" alt=""><span>Dock</span></div><div><img src="/logo/icon-b.svg" width="32" height="32" alt=""><span>32</span></div><div><img src="/logo/icon-b.svg" width="16" height="16" alt=""><span>16</span></div></div>
+        <div class="lock dark"><span class="m" style="color:#fff" data-mark="b"></span><span class="w">Radar</span></div>
+        <div class="lock light"><span class="m" style="color:#000" data-mark="b"></span><span class="w">Radar</span></div>
+        <div class="txt"><h3>B · Crate</h3><p>Records standing in a crate, one pulled up: the moment you find it. Doubles as a level meter. My pick: it says "digging" without words.</p><a href="/?logo=b#/all">Preview in the app</a></div>
+      </div>
+      <div class="opt">
+        <div class="stage"><span class="letter">C</span><img class="big" src="/logo/icon-c.svg" alt="Option C icon"></div>
+        <div class="sizes"><div><img src="/logo/icon-c.svg" width="64" height="64" alt=""><span>Dock</span></div><div><img src="/logo/icon-c.svg" width="32" height="32" alt=""><span>32</span></div><div><img src="/logo/icon-c.svg" width="16" height="16" alt=""><span>16</span></div></div>
+        <div class="lock dark"><span class="m" style="color:#fff" data-mark="c"></span><span class="w">Radar</span></div>
+        <div class="lock light"><span class="m" style="color:#000" data-mark="c"></span><span class="w">Radar</span></div>
+        <div class="txt"><h3>C · Sleeve</h3><p>A white sleeve and a black record on a magenta field, closest to the BCCO006 sleeve colours. The loudest in the Dock.</p><a href="/?logo=c#/all">Preview in the app</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Colour</h2><p>Monochrome first. Light mode flips to white paper and black ink, like the BCCO Bandcamp page.</p></div>
+    <div class="pal">
+      <div class="sw" style="background:#000;color:#fff;outline:1px solid #262626"><b>Black</b>#000000 · ground</div>
+      <div class="sw" style="background:#0b0b0b;color:#fff"><b>Panel</b>#0B0B0B · cards</div>
+      <div class="sw" style="background:#262626;color:#fff"><b>Line</b>#262626 · rules</div>
+      <div class="sw" style="background:#8f8f8f;color:#000"><b>Grey</b>#8F8F8F · secondary</div>
+      <div class="sw" style="background:#fff;color:#000"><b>White</b>#FFFFFF · ink</div>
+      <div class="sw" style="background:#ff3a2e;color:#000"><b>Magenta</b>#FF3A2E · yours</div>
+    </div>
+    <p class="lede" style="margin-top:22px;font-size:14px">Label colours, taken from each label's Bandcamp page (only when it's a real colour, never grey):</p>
+    <div class="labs">
+      <div class="lab" style="--c:#F50906">Red Maze Records<small>Brussels, Belgium</small></div>
+      <div class="lab" style="--c:#0687F5">X-IMG<small>Berlin, Germany</small></div>
+      <div class="lab" style="--c:#024DFE">TRIBE Records<small>Berlin, Germany</small></div>
+      <div class="lab" style="--c:#FA8397">boisha<small>from their page</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Type</h2><p>Archivo, a free grotesk with a width axis, set wide and black for names; Chivo, its sister family from the same foundry, for data (dates, counts, times, small labels).</p></div>
+    <dl class="type">
+      <dt>Display · Archivo Expanded Black</dt><dd class="t-display">New in the crate</dd>
+      <dt>Label name · Expanded Heavy</dt><dd class="t-label">Red Maze Records</dd>
+      <dt>Artist · caps</dt><dd class="t-artist">Bogusman</dd>
+      <dt>Release title · regular</dt><dd style="font-size:18px">Filthy Flesh</dd>
+      <dt>Data · Chivo caps</dt><dd class="t-mono">EP · 12 tracks · 42 min · Out 1 Mar 2027</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="sechead"><h2>Rules</h2></div>
+    <div class="rules">
+      <div><h3>Label first</h3><p>Every release opens with its label: logo, name in heavy caps, city, and the label's own colour as a bar.</p></div>
+      <div><h3>Say what's what</h3><p>Small mono captions name each field: ARTIST, then EP / ALBUM / SINGLE / VA for the title.</p></div>
+      <div><h3>Hard edges</h3><p>No rounded corners, thin rules, square checkboxes. Magenta is only for play, new and interested.</p></div>
+    </div>
+  </section>
+</div>
+<script>
+  const MARKS = {
+    a: '<svg viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" d="M5 4h10.5a12 12 0 0 1 0 24H5zM10.5 9.5h5a6.5 6.5 0 0 1 0 13h-5z"/><circle cx="15.5" cy="16" r="2.6" fill="#ff3a2e"/></svg>',
+    b: '<svg viewBox="0 0 32 32"><g fill="currentColor"><rect x="2" y="11" width="4.4" height="15"/><rect x="8" y="11" width="4.4" height="15"/><rect x="20" y="11" width="4.4" height="15"/><rect x="26" y="11" width="4.4" height="15"/><rect x="1" y="27.5" width="30" height="2.5"/></g><rect x="14" y="3" width="4.4" height="23" fill="#ff3a2e"/></svg>',
+    c: '<svg viewBox="0 0 32 32"><circle cx="20" cy="16" r="11" fill="currentColor"/><circle cx="20" cy="16" r="3.2" fill="#ff3a2e"/><rect x="1.5" y="5" width="16" height="22" fill="#ff3a2e"/></svg>',
+  };
+  document.querySelectorAll('[data-mark]').forEach((el) => { el.innerHTML = MARKS[el.dataset.mark]; });
+</script>
+</body>
+</html>
