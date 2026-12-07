@@ -34,8 +34,8 @@ APP_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.join(APP_DIR, "static")
 sys.path.insert(0, APP_DIR)
 
-from digfeed import bandcamp, config, db, key as keyfinder, tempo, waveform  # noqa: E402
-from digfeed.config import Settings  # noqa: E402
+from radar import bandcamp, config, db, key as keyfinder, tempo, waveform  # noqa: E402
+from radar.config import Settings  # noqa: E402
 
 SETTINGS = None
 DATA_DIR = config.DEFAULT_DATA_DIR
@@ -785,6 +785,18 @@ class Handler(BaseHTTPRequestHandler):
     do_HEAD = do_GET
 
 
+def rename_old_files(data_dir):
+    """Radar's files used to be called digfeed…: rename them once. A database's -wal and -shm files
+    go first and the database itself last, so a rename cut short is finished on the next start."""
+    for old, new in config.OLD_FILE_NAMES:
+        src, dst = os.path.join(data_dir, old), os.path.join(data_dir, new)
+        if os.path.exists(src) and not os.path.exists(dst):
+            for ext in ("-wal", "-shm", ""):
+                if os.path.exists(src + ext):
+                    os.rename(src + ext, dst + ext)
+            log("Renamed %s to %s" % (old, new))
+
+
 def main():
     global SETTINGS, PORT, DATA_DIR
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -797,8 +809,9 @@ def main():
     if DATA_DIR == config.DEFAULT_DATA_DIR and not os.path.exists(DATA_DIR) and os.path.isdir(config.OLD_DATA_DIR):
         os.rename(config.OLD_DATA_DIR, DATA_DIR)
     os.makedirs(DATA_DIR, exist_ok=True)
+    rename_old_files(DATA_DIR)
     SETTINGS = Settings(DATA_DIR)
-    db.init(os.path.join(DATA_DIR, "digfeed.sqlite3"))
+    db.init(os.path.join(DATA_DIR, config.DB_NAME))
 
     PORT = args.port or int(SETTINGS.get("port"))
     try:

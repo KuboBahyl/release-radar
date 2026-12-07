@@ -172,11 +172,12 @@ Radar never checks Bandcamp on its own. Press **Refresh** (top right) when you w
 - **Pace**: Bandcamp answers "too many requests" when asked too fast and then blocks your
   whole connection for a while (your browser too). Radar reads one label every 2 seconds,
   stops at the first "too many requests" and then sends nothing for 15 minutes.
-- **Storage**: `~/Library/Application Support/Radar` (`digfeed.sqlite3`, `settings.json`;
+- **Storage**: `~/Library/Application Support/Radar` (`radar.sqlite3`, `settings.json`;
   waveforms, tempos and keys are in the database too). Digger's folder,
   `~/Library/Application Support/Digger`, is renamed to this the first time Radar starts.
   Log: `~/Library/Logs/Radar.log` (*View → Show Log* in the app). The Gmail-based version's
-  database was kept as `digfeed-gmail-version.sqlite3`.
+  database was kept as `radar-gmail-version.sqlite3`. (Before December 2026 these files were
+  called `digfeed…`; Radar renames them the first time it starts.)
 
 ## Troubleshooting
 
@@ -189,12 +190,12 @@ Radar never checks Bandcamp on its own. Press **Refresh** (top right) when you w
 
 ```
 server.py              web server, fetching (first fetch, Refresh, label pages), background work
-digfeed/bandcamp.py    follows, discographies, tracks, label looks, request pacing
-digfeed/waveform.py    decodes a preview and turns it into its waveform
-digfeed/tempo.py       a track's tempo from its decoded audio
-digfeed/key.py         a track's key from its decoded audio
-digfeed/db.py          SQLite storage
-digfeed/config.py      settings
+radar/   bandcamp.py    follows, discographies, tracks, label looks, request pacing
+radar/   waveform.py    decodes a preview and turns it into its waveform
+radar/   tempo.py       a track's tempo from its decoded audio
+radar/   key.py         a track's key from its decoded audio
+radar/   db.py          SQLite storage
+radar/   config.py      settings
 static/                the app's interface (HTML, CSS, JS, logos, identity board)
 mac/                   Radar.app: native window (Swift), Info.plist, build script
 requirements.txt       Python dependencies (none beyond the standard library)

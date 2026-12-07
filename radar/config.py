@@ -7,6 +7,11 @@ APP_NAME = "Radar"
 DEFAULT_DATA_DIR = os.path.expanduser("~/Library/Application Support/Radar")
 OLD_DATA_DIR = os.path.expanduser("~/Library/Application Support/Digger")  # the app was called Digger before it was Radar
 
+DB_NAME = "radar.sqlite3"
+GMAIL_BACKUP = "radar-gmail-version.sqlite3"  # the database of the version that read releases from Gmail
+# what these files were called before (renamed the first time Radar starts)
+OLD_FILE_NAMES = (("digfeed.sqlite3", DB_NAME), ("digfeed-gmail-version.sqlite3", GMAIL_BACKUP))
+
 DEFAULTS = {
     "profile_url": None,   # the Bandcamp fan profile whose follows make up Radar
     "port": 8765,

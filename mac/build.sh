@@ -23,7 +23,7 @@ iconutil -c icns "$TMP/AppIcon.iconset" -o "$OUT/Contents/Resources/AppIcon.icns
 
 echo "Bundling the server…"
 cp mac/Info.plist "$OUT/Contents/Info.plist"
-rsync -a --exclude '__pycache__' --exclude '.DS_Store' server.py digfeed static "$OUT/Contents/Resources/app/"
+rsync -a --exclude '__pycache__' --exclude '.DS_Store' server.py radar static "$OUT/Contents/Resources/app/"
 codesign --force --deep --sign - "$OUT" 2>/dev/null
 rm -rf "$TMP"
 echo "Built $OUT"

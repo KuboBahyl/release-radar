@@ -20,6 +20,7 @@ import time
 from contextlib import contextmanager
 
 from . import bandcamp
+from .config import GMAIL_BACKUP
 
 SCHEMA_VERSION = 3
 YEAR = 365 * 86400
@@ -163,7 +164,7 @@ def init(path):
 def _migrate_from_email_version(path):
     """Digger 1 (this app before it was Radar) kept releases found in Gmail, keyed by URL. Keep a copy of that database, then
     carry over what you marked (Interested, Hidden, played tracks) and the label looks."""
-    backup = os.path.join(os.path.dirname(path), "digfeed-gmail-version.sqlite3")
+    backup = os.path.join(os.path.dirname(path), GMAIL_BACKUP)
     if not os.path.exists(backup):
         src, dst = sqlite3.connect(path), sqlite3.connect(backup)
         with dst:
